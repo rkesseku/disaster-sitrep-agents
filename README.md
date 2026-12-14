@@ -53,7 +53,7 @@ planner ──▶ specialists (parallel, each limited to its own MCP servers) �
 
 | Server | Tools | Source |
 |---|---|---|
-| `nws-alerts` | `alerts_in_effect`, `alerts_during`, `alerts_issued`, `search_alert_text` (BM25 retrieval over warning text) | National Weather Service products, archived by the Iowa Environmental Mesonet |
+| `nws-alerts` | `alerts_in_effect`, `alerts_during`, `alerts_issued` (each with a count per warning type ahead of the list, so counts survive truncation), `search_alert_text` (BM25 retrieval over warning text) | National Weather Service products, archived by the Iowa Environmental Mesonet |
 | `wildfire-incidents` | `fires_discovered` | NIFC Wildland Fire Interagency Geospatial Services (WFIGS) incident locations |
 | `usgs-earthquakes` | `earthquakes_near` | USGS ComCat earthquake catalog |
 | `census-exposure` | `locate_county`, `population_within` | Census Vintage 2023 county population estimates and 2023 Gazetteer, shipped as a small table |
@@ -112,7 +112,6 @@ sitrep summarize               # tables in docs/results, figures in docs/figures
 
 ## Notes on the results
 
-- **One tool fix, then a full rerun.** The first run exposed a gap in the alerts tools. They returned a total and a list of warnings but no count by type, and the list is shortened before the model sees it. So neither agent could answer "how many Tornado Warnings were issued". Both mostly said the data was not available, though the single agent guessed twice and was wrong both times. The tools now return a count for each warning type. Every condition was then rerun, and all numbers above come from that second run.
 - **Why faults left the reports unchanged.** Model replies are cached and generated at temperature 0, and retries hide the failed attempts from the agents. So once every fault is recovered, each agent sees exactly the same evidence and writes exactly the same report. The cost of the faults shows up in tool attempts and latency, not in the answers.
 - **Models.** `openai/gpt-oss-120b` plans, writes and runs the single agent. `openai/gpt-oss-20b` runs the specialists and is the fallback model. Both are open-weight models served by Groq's free tier, and results with other models will differ.
 

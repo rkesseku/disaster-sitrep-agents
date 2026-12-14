@@ -115,7 +115,7 @@ The 13 events are five wildfires, four earthquakes and four storms from 2014 to 
 
 Splitting the work across specialists did not make the answers more accurate. It made them cheaper and easier to audit. Each specialist carries only its own tool schemas and evidence, so the multi-agent system spent about half the tokens of one agent holding every tool. The checker, not the number of agents, is what made every report traceable. The single agent wrote one report with a figure that appears in no tool output, and nothing stopped it.
 
-The benchmark also caught a tool design flaw. In the first run, neither agent could count warnings of one type, because the alerts tools returned a total and a list that is shortened before the model sees it. Both agents mostly reported the data as unavailable, though the single agent guessed twice and was wrong both times. The tools now return a count per warning type, and every condition was rerun. Both of the multi-agent system's remaining misses come from the small specialist model guessing coordinates instead of looking up the county first. Requiring that lookup in code is the next fix.
+Tool design matters as much as agent design. Long tool outputs are shortened before a model sees them, so the alerts tools put a count for each warning type ahead of the list of warnings. A count that only exists as the length of a long list cannot be read back once the list is cut. Both of the multi-agent system's misses come from the small specialist model guessing coordinates instead of looking up the county first. Requiring that lookup in code is the next step.
 
 = Limitations
 
