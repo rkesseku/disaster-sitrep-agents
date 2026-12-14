@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.env
+data/http_cache/
+data/llm_cache/
+data/run_log.txt
+data/run_err.txt
+data/results_v1/

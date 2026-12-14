@@ -1,0 +1,249 @@
+{
+  "systems": {
+    "closed_book": {
+      "n": 52,
+      "atomic_accuracy": [
+        0.02564102564102564,
+        0.0,
+        0.07692307692307693
+      ],
+      "atomic_n": 39,
+      "sitrep_fact_recall": [
+        0.15384615384615383,
+        0.07692307692307693,
+        0.25641025641025644
+      ],
+      "sitrep_n": 13,
+      "faithfulness": [
+        0.20121702127659571,
+        0.12572446808510637,
+        0.2936143085106382
+      ],
+      "reports_fully_traceable": 0.17307692307692307,
+      "unsupported_numbers_per_answer": 3.9038461538461537,
+      "tokens_mean": 301.61538461538464,
+      "tokens_sitrep_mean": 511.38461538461536,
+      "llm_calls_mean": 1.0,
+      "tool_calls_mean": 0.0,
+      "tool_failure_share": 0.0,
+      "fallback_model_calls": 0,
+      "repairs": 0,
+      "guardrail_redactions": 0,
+      "digest_fallbacks": 0,
+      "budget_stops": 0,
+      "budget_overrun_share": 0.0
+    },
+    "react": {
+      "n": 52,
+      "atomic_accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "atomic_n": 39,
+      "sitrep_fact_recall": [
+        0.7179487179487178,
+        0.6153846153846154,
+        0.8205128205128204
+      ],
+      "sitrep_n": 13,
+      "faithfulness": [
+        0.9961538461538461,
+        0.9884615384615384,
+        1.0
+      ],
+      "reports_fully_traceable": 0.9807692307692307,
+      "unsupported_numbers_per_answer": 0.019230769230769232,
+      "tokens_mean": 4464.615384615385,
+      "tokens_sitrep_mean": 9851.384615384615,
+      "llm_calls_mean": 2.9038461538461537,
+      "tool_calls_mean": 1.9038461538461537,
+      "tool_failure_share": 0.0,
+      "fallback_model_calls": 0,
+      "repairs": 0,
+      "guardrail_redactions": 0,
+      "digest_fallbacks": 0,
+      "budget_stops": 0,
+      "budget_overrun_share": 0.0
+    },
+    "multi": {
+      "n": 52,
+      "atomic_accuracy": [
+        0.9743589743589743,
+        0.9230769230769231,
+        1.0
+      ],
+      "atomic_n": 39,
+      "sitrep_fact_recall": [
+        0.6410256410256411,
+        0.48717948717948717,
+        0.7948717948717948
+      ],
+      "sitrep_n": 13,
+      "faithfulness": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reports_fully_traceable": 1.0,
+      "unsupported_numbers_per_answer": 0.0,
+      "tokens_mean": 2476.153846153846,
+      "tokens_sitrep_mean": 5044.0,
+      "llm_calls_mean": 3.923076923076923,
+      "tool_calls_mean": 1.8846153846153846,
+      "tool_failure_share": 0.0,
+      "fallback_model_calls": 0,
+      "repairs": 2,
+      "guardrail_redactions": 0,
+      "digest_fallbacks": 0,
+      "budget_stops": 0,
+      "budget_overrun_share": 0.0
+    },
+    "react_faults": {
+      "n": 13,
+      "sitrep_fact_recall": [
+        0.7179487179487178,
+        0.6153846153846154,
+        0.8205128205128204
+      ],
+      "sitrep_n": 13,
+      "faithfulness": [
+        0.9846153846153847,
+        0.9538461538461539,
+        1.0
+      ],
+      "reports_fully_traceable": 0.9230769230769231,
+      "unsupported_numbers_per_answer": 0.07692307692307693,
+      "tokens_mean": 9851.384615384615,
+      "tokens_sitrep_mean": 9851.384615384615,
+      "llm_calls_mean": 5.3076923076923075,
+      "tool_calls_mean": 4.3076923076923075,
+      "tool_failure_share": 0.0,
+      "fallback_model_calls": 0,
+      "repairs": 0,
+      "guardrail_redactions": 0,
+      "digest_fallbacks": 0,
+      "budget_stops": 0,
+      "budget_overrun_share": 0.0
+    },
+    "multi_faults": {
+      "n": 13,
+      "sitrep_fact_recall": [
+        0.6410256410256411,
+        0.48717948717948717,
+        0.7948717948717948
+      ],
+      "sitrep_n": 13,
+      "faithfulness": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reports_fully_traceable": 1.0,
+      "unsupported_numbers_per_answer": 0.0,
+      "tokens_mean": 5044.0,
+      "tokens_sitrep_mean": 5044.0,
+      "llm_calls_mean": 6.615384615384615,
+      "tool_calls_mean": 4.461538461538462,
+      "tool_failure_share": 0.0,
+      "fallback_model_calls": 0,
+      "repairs": 2,
+      "guardrail_redactions": 0,
+      "digest_fallbacks": 0,
+      "budget_stops": 0,
+      "budget_overrun_share": 0.0
+    },
+    "multi_faults_noretry": {
+      "n": 13,
+      "sitrep_fact_recall": [
+        0.4102564102564102,
+        0.2564102564102564,
+        0.5897435897435896
+      ],
+      "sitrep_n": 13,
+      "faithfulness": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reports_fully_traceable": 1.0,
+      "unsupported_numbers_per_answer": 0.0,
+      "tokens_mean": 5616.846153846154,
+      "tokens_sitrep_mean": 5616.846153846154,
+      "llm_calls_mean": 7.153846153846154,
+      "tool_calls_mean": 4.384615384615385,
+      "tool_failure_share": 0.24561403508771928,
+      "fallback_model_calls": 0,
+      "repairs": 10,
+      "guardrail_redactions": 7,
+      "digest_fallbacks": 0,
+      "budget_stops": 0,
+      "budget_overrun_share": 0.0
+    },
+    "multi_tight_budget": {
+      "n": 13,
+      "sitrep_fact_recall": [
+        0.3846153846153845,
+        0.28205128205128205,
+        0.48717948717948717
+      ],
+      "sitrep_n": 13,
+      "faithfulness": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reports_fully_traceable": 1.0,
+      "unsupported_numbers_per_answer": 0.0,
+      "tokens_mean": 2765.846153846154,
+      "tokens_sitrep_mean": 2765.846153846154,
+      "llm_calls_mean": 5.0,
+      "tool_calls_mean": 4.0,
+      "tool_failure_share": 0.0,
+      "fallback_model_calls": 0,
+      "repairs": 0,
+      "guardrail_redactions": 0,
+      "digest_fallbacks": 13,
+      "budget_stops": 13,
+      "budget_overrun_share": 0.07692307692307693
+    }
+  },
+  "paired": {
+    "multi minus closed_book, accuracy": {
+      "mean": 0.9487179487179487,
+      "lo": 0.8717948717948718,
+      "hi": 1.0,
+      "n": 39
+    },
+    "multi minus react, accuracy": {
+      "mean": -0.02564102564102564,
+      "lo": -0.07692307692307693,
+      "hi": 0.0,
+      "n": 39
+    },
+    "multi minus react, report recall": {
+      "mean": -0.07692307692307693,
+      "lo": -0.20512820512820515,
+      "hi": 0.025641025641025657,
+      "n": 13
+    },
+    "retry minus no retry under faults, recall": {
+      "mean": 0.23076923076923078,
+      "lo": 0.07692307692307693,
+      "hi": 0.41025641025641024,
+      "n": 13
+    },
+    "faults minus clean, multi recall": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 13
+    },
+    "faults minus clean, react recall": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 13
+    }
+  }
+}
