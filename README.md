@@ -25,7 +25,7 @@ Tested on 52 questions about 13 real US disasters (wildfires, earthquakes, a hur
 
 ![Report coverage with and without tool faults and retries](docs/figures/reliability.png)
 
-A two-page write-up with references is in [docs/brief/brief.pdf](docs/brief/brief.pdf).
+A two-page write-up with references is in [docs/brief/brief.pdf](docs/brief/brief.pdf), and the full technical report is in [docs/brief/technical_report.pdf](docs/brief/technical_report.pdf).
 
 ## What it does
 

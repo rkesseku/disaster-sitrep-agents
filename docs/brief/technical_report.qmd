@@ -1,0 +1,290 @@
+---
+bibliography: references.bib
+csl: apa.csl
+citeproc: true
+link-citations: true
+link-bibliography: true
+linkcolor: "#1f4e9e"
+format:
+  typst:
+    papersize: us-letter
+    margin: {x: 1in, top: 1in, bottom: 0.95in}
+    fontsize: 10.5pt
+    mainfont: "Libertinus Serif"
+    section-numbering: "1.1"
+    toc: false
+---
+
+```{=typst}
+#set text(font: "Libertinus Serif", size: 10.5pt, hyphenate: true, lang: "en")
+#set par(justify: true, leading: 0.6em, spacing: 0.95em, first-line-indent: (amount: 1.2em, all: false))
+#show raw: set text(font: "DejaVu Sans Mono", size: 8.6pt)
+#show link: set text(fill: rgb("#1a3d7c"))
+#show cite: set text(fill: rgb("#1a3d7c"))
+#show <refs>: set par(hanging-indent: 0.5in, first-line-indent: 0pt, justify: false)
+#set bibliography(title: "References")
+#show bibliography: set text(size: 9.5pt)
+#show bibliography: set par(justify: false)
+// Headings: black, numbered, compact
+#show heading: set text(fill: black)
+#show heading.where(level: 1): it => block(above: 1.35em, below: 0.7em)[#set text(size: 12pt, weight: "bold"); #it]
+#show heading.where(level: 2): it => block(above: 1.1em, below: 0.55em)[#set text(size: 10.5pt, weight: "bold", style: "italic"); #it]
+#show heading.where(level: 3): it => block(above: 0.9em, below: 0.4em)[#set text(size: 10.5pt, weight: "regular", style: "italic"); #it]
+// Booktabs tables, captions above tables and below figures, 9.5pt captions with bold labels
+#set table.hline(stroke: 0.5pt)
+#show table: it => box(stroke: (top: 0.9pt, bottom: 0.9pt), it)
+#show table: set text(size: 9.3pt)
+#show table: set par(justify: false)
+#show figure.where(kind: table): set figure.caption(position: top)
+#show figure.caption: set text(size: 9.3pt)
+#show figure.caption: set par(justify: true, first-line-indent: 0pt)
+#show figure.caption: it => context [#strong[#it.supplement~#it.counter.display(it.numbering).] #it.body]
+#set figure(gap: 0.8em)
+#show figure: set block(above: 1.3em, below: 1.3em)
+#set list(indent: 0.9em, body-indent: 0.5em)
+#set enum(indent: 0.9em, body-indent: 0.5em)
+// Running head from page 2, centered page number
+#set page(
+  header: context { if counter(page).get().first() > 1 [
+    #set text(size: 8.5pt, fill: rgb("#555555"))
+    #smallcaps[R. Kesseku] #h(1fr) #emph[Disaster Situation Reports from Agents You Can Audit]
+    #v(-0.55em) #line(length: 100%, stroke: 0.4pt + rgb("#999999"))
+  ] },
+  numbering: "1",
+  footer: context {
+    set text(size: 8.5pt)
+    if counter(page).get().first() == 1 {
+      line(length: 28%, stroke: 0.4pt + rgb("#999999"))
+      v(-0.4em)
+      text(fill: rgb("#444444"))[Code, results and reproduction steps: #link("https://github.com/rkesseku/disaster-sitrep-agents")[github.com/rkesseku/disaster-sitrep-agents]]
+      v(-0.1em)
+    }
+    align(center, counter(page).display("1"))
+  },
+)
+#let keyresults(body) = block(width: 100%, inset: (x: 10pt, y: 8pt), stroke: (top: 0.6pt, bottom: 0.6pt), above: 1em, below: 1.2em)[
+  #set text(size: 9.6pt)
+  #set par(first-line-indent: 0pt, justify: false)
+  #text(weight: "bold", size: 9.6pt)[Key results] \
+  #body
+]
+// Title block
+#align(center)[
+  #set par(justify: false, first-line-indent: 0pt)
+  #v(0.2em)
+  #text(size: 16.5pt, weight: "bold")[Disaster Situation Reports from Agents You Can Audit]
+  #v(0.35em)
+  #text(size: 11.5pt, style: "italic")[A multi-agent system on LangGraph and the Model Context Protocol, tested against a single agent on thirteen real disasters]
+  #v(0.9em)
+  #text(size: 11pt)[Reagan Kesseku, Ph.D.]
+  #v(0.2em)
+  #text(size: 9.5pt)[Technical report. A two-page summary is in `docs/brief/brief.pdf`.]
+]
+#v(0.6em)
+#pad(x: 0.45in)[
+  #set text(size: 9.6pt)
+  #set par(first-line-indent: 0pt, justify: true)
+  #align(center)[#text(weight: "bold", size: 9.6pt)[Abstract]]
+  #v(-0.2em)
+  An emergency manager who reads an automated situation report needs to know where each number came from. I built a multi-agent system that writes cited situation reports from public data on weather warnings, wildfires, earthquakes and population, served through four Model Context Protocol servers. A deterministic checker matches every number in a draft against the tool calls it cites before the report is returned. On 52 questions about 13 US disasters from 2014 to 2025, tools lifted short-answer accuracy from 3% to 97%. Against a single tool-using agent, the multi-agent system was within chance on accuracy (3 points lower, 95% interval −8 to 0) and on key facts in situation reports (8 points lower, −21 to +3), used 45% fewer tokens, and was the only system whose reports were fully traceable every time. Its deficit came almost entirely from storms, and both of its misses trace to one cause, a small specialist model guessing coordinates instead of looking up the county. With 30% of tool calls failing, retries kept every report unchanged, and turning them off cut key-fact recall from 64% to 41%. With a 3,000-token budget, every report fell back to a model-free evidence digest that still returned cited facts.
+  #v(0.3em)
+  #emph[Keywords:] multi-agent systems, tool use, Model Context Protocol, LangGraph, faithfulness, reliability, emergency management
+]
+```
+
+```{=typst}
+#keyresults[
+- Tools added *95 points* of short-answer accuracy (95% interval 87 to 100). Without tools the model answered 1 of 39 short questions correctly.
+- Multi-agent against single agent: accuracy 97% against 100%, key facts in reports 64% against 72%, both within chance, with *45% fewer tokens*.
+- Every multi-agent report was fully traceable. The single agent wrote one report with a number that appears in no tool output.
+- Under 30% tool faults, retries recovered every failure and reports were unchanged. Without retries, key-fact recall fell by *23 points* (8 to 41).
+- A 3,000-token budget sent all 13 reports to the evidence digest. Each still returned a cited summary, with 38% key-fact recall.
+- 29 offline tests run against fake data and scripted model replies, so the system can be checked without a key.
+]
+```
+
+# The problem
+
+In the first hours of a disaster, an emergency operations center pulls together the warnings in effect, the fires and earthquakes reported, and the number of people nearby, then writes a short situation report for decision makers. The facts are scattered across agencies, each with its own feed and format, and the people writing the report are busy with everything else.
+
+A language model with tools can draft such a report in seconds. The risk is that a fluent report with one invented number is worse than no report, because a reader cannot tell which number is the invented one. So the useful questions are narrower than whether agents can write reports. Do the agents get the facts right? Can a reader check every number? What happens when a data source fails, or the run's token budget runs out? And does splitting the work across several specialist agents help, as multi-agent designs claim, or does a single agent with every tool do as well?
+
+This report answers those questions on a benchmark built from 13 real US disasters, with gold answers computed from the same public sources the tools read.
+
+# System design
+
+## Data sources as MCP servers
+
+Four Model Context Protocol (MCP) servers [@anthropic2024mcp] wrap public sources that need no API key (@tbl-servers). Each server is a standalone process that any MCP client can use. The benchmark runs them in-process for speed, and the command-line tool can run the same agents against the servers as separate processes over standard input and output.
+
+| Server | Tools | Source |
+|:----------------|:----------------------------------------|:-------------------------|
+| `nws-alerts` | warnings in effect at a time, during a window and issued in a window, each with a count per warning type ahead of the list, plus BM25 search over warning text | National Weather Service products archived by the Iowa Environmental Mesonet [@iem_vtec] |
+| `wildfire-incidents` | fires discovered in a state and window, with reported size | NIFC Wildland Fire Interagency Geospatial Services [@nifc_wfigs] |
+| `usgs-earthquakes` | earthquakes above a magnitude within a radius and window | USGS ComCat catalog [@usgs2017comcat] |
+| `census-exposure` | locate a county, and total population of counties within a radius | Census Vintage 2023 county estimates and Gazetteer [@census2024pep] |
+
+: The four MCP servers. Every HTTP response is cached on disk, so a run can be replayed exactly. {#tbl-servers}
+
+Two tool design choices turned out to matter. First, long tool outputs are shortened before a model sees them, so a list of 200 warnings is cut. The alerts tools therefore put a count for each warning type ahead of the list. A count that only exists as the length of a long list cannot be read back once the list is truncated. An early version of the benchmark exposed exactly that failure, and the full benchmark was rerun after the fix. Second, warning text is searchable with BM25 [@robertson2009bm25], so an agent can find a specific product, such as a Tornado Emergency, without reading every warning.
+
+## Agent graph
+
+A LangGraph [@langgraph] graph runs five stages.
+
+1. *Planner.* A large model reads the question and returns a JSON plan: the state, county, time window and a list of tasks for specialists.
+2. *Specialists.* The planner's tasks run in parallel, each handled by one of four specialists, one per data domain: weather warnings, wildfires, earthquakes and exposure. Each sees only its own server's tools, so its prompt carries only the tool schemas it needs. Specialists only choose tool arguments, so they run on the smaller model.
+3. *Writer.* A large model drafts the report from the collected evidence and must cite a tool call id, such as [T3], after every fact.
+4. *Checker.* A deterministic checker, described below, tests every number in the draft. If any number cannot be traced, the writer gets one repair pass with the list of failures.
+5. *Guardrail.* Any sentence whose numbers still cannot be traced after the repair is removed before the report is returned.
+
+Every tool call gets an id and lands in an audit log with its arguments, the number of attempts, latency and a hash of the result. A reader can follow any cited id back to the exact call and its output.
+
+## The checker
+
+The checker extracts every number from the draft, ignoring dates and times, and looks for it among the numbers in the outputs of successful tool calls, including numbers written inside strings. A number counts as supported when it matches exactly or after rounding the tool value to the precision the report used, so "about 2,600 acres" matches 2,620.6. Numbers that also appear in the question are allowed. A supported number is a citation error when its sentence cites tool calls and none of them contains it. Like FActScore [@min2023factscore], the checker scores atomic facts, but it needs no model to do so, so it is fast, free and gives the same answer every time. The benchmark scores traceability with the same checker the system runs, applied to every system's output.
+
+## Reliability and cost controls
+
+*Retries.* A tool call that fails transiently, such as an HTTP 503, is retried up to three times. A call that fails because of bad arguments is not retried. The error goes back to the agent so it can fix the arguments.
+
+*Model fallback.* If a model call fails after retries, it falls back to the smaller model.
+
+*Token budget.* One budget caps the whole run. When it runs out, specialists stop calling the model, and the writer is replaced by a model-free evidence digest that lists each tool result with its id. The system returns something useful instead of an error.
+
+*Cost routing.* The planner and writer use `openai/gpt-oss-120b`, and the specialists use `openai/gpt-oss-20b` [@openai2025gptoss], both served on Groq's free tier.
+
+# How it was tested
+
+## Events and questions
+
+The benchmark covers 13 disasters from 2014 to 2025 in eight states (@tbl-events). Each event has a county, an "as of" time and a look-back window of 24 to 72 hours. Each event has three short questions with one checkable answer and one situation report request, for 52 items.
+
+The short questions ask how many NWS warnings were in effect statewide at the "as of" time, the county's 2023 population estimate, and one hazard question. For fires that is the name of the largest fire discovered in the window, for earthquakes the magnitude of the largest event within 150 km of the county, and for storms the number of warnings of one type issued in the window, such as Tornado Warnings for Rolling Fork. A situation report is scored by recall of three key facts, which are the answers to the same three questions. Gold answers are computed from the same source functions the tools wrap, not written by hand. Short answers are scored exactly for counts and names and within 0.05 for magnitudes.
+
+## Systems and conditions
+
+Three systems answer every item.
+
+- *No tools.* The large model answers from memory.
+- *Single agent.* One ReAct loop [@yao2023react] with every tool from all four servers, up to eight turns.
+- *Multi-agent.* The graph described above.
+
+All three use the same models, the same report format, temperature 0 and a fixed seed, and all run under a 24,000-token budget. Four reliability conditions run on the 13 situation reports. Under *faults*, 30% of tool call attempts fail with a simulated HTTP 503. Which attempts fail is fixed by a hash of the question id, so every system sees the same failures. *No retry* uses the same faults with retries turned off. *Tight budget* cuts the token cap from 24,000 to 3,000.
+
+## Statistics
+
+Intervals are 95% percentile bootstrap intervals over questions with 2,000 resamples [@efron1993bootstrap]. Differences between systems are paired by question. With 39 short questions and 13 reports, the intervals are wide, and I read an interval that includes zero as no evidence of a difference either way.
+
+# Results
+
+## Tools, and one agent against many
+
+@tbl-main and @fig-systems give the headline comparison.
+
+| | No tools | Single agent | Multi-agent |
+|:----------------------------------------|:------:|:------:|:------:|
+| Short answers correct (39) | 3% | **100%** | 97% |
+| Key facts in situation reports (13) | 15% | **72%** | 64% |
+| Numbers traceable to a tool call | 20% | **100%** | **100%** |
+| Answers fully traceable (52) | 17% | 98% | **100%** |
+| Untraceable numbers per answer | 3.9 | 0.02 | **0** |
+| Tokens per item | 302 | 4,464 | **2,476** |
+| Model calls per item | 1.0 | 2.9 | 3.9 |
+
+: Results on 52 items for 13 disasters. Traceable numbers is the mean share of numbers per answer that the checker can trace to a cited tool output. Bold marks the best tool-using value. {#tbl-main}
+
+![Short-answer accuracy, key-fact recall in situation reports and the share of numbers traceable to a tool call, with 95% bootstrap intervals.](figures/systems.png){#fig-systems width=100%}
+
+*Tools are what make the answers right.* Without tools, the model answered 1 of 39 short questions correctly, the name of the Maui fire. It cannot know how many warnings were in effect at a given hour, and it stated on average 3.9 numbers per answer that no source supports. With tools, the multi-agent system answered 97%, a gain of 95 points (95% interval 87 to 100).
+
+*The multi-agent design is cheaper, not more accurate.* Against the single agent, the multi-agent system was 3 points lower on short answers (interval −8 to 0) and 8 points lower on key facts in reports (−21 to +3). Neither gap is clearly beyond chance. It used 45% fewer tokens per item, 2,476 against 4,464, even though it made more model calls. The saving comes from scope. The single agent carries every tool schema and every result in one growing context, while each specialist carries only its own tools and evidence and the writer sees a compact evidence block. The saving was larger on reports (5,044 against 9,851 tokens, 49% fewer) than on short questions (1,620 against 2,669, 39% fewer).
+
+*The checker is what makes it auditable.* Every multi-agent answer was fully traceable, because the checker sends untraceable numbers back to the writer and the guardrail removes whatever still fails. The repair pass fired on 2 of the 52 items, the Anchorage and Rolling Fork reports, and fixed both without a guardrail cut. The single agent has no checker, and its Maui report stated a figure of 100 that appears in no tool output. That is one number in 52 answers, but it is exactly the kind of error a reader cannot catch.
+
+## Where the multi-agent system loses
+
+@tbl-events breaks key-fact recall down by event. The multi-agent system matched or beat the single agent on every fire and on three of four earthquakes. On storms it tied two events and lost the other two. By hazard, mean recall was 0.73 against 0.67 for fires, 0.83 against 0.92 for earthquakes and 0.33 against 0.58 for storms. The overall gap of 8 points is a storm gap.
+
+| Event | Hazard | No tools | Single agent | Multi-agent | No retry | Tight budget |
+|:---------------------------|:------|:---:|:---:|:---:|:---:|:---:|
+| Maui wildfires, 2023 | fire | 1/3 | 2/3 | 2/3 | 1/3 | 1/3 |
+| Camp Fire, 2018 | fire | 1/3 | 2/3 | **3/3** | 1/3 | 1/3 |
+| Marshall Fire, 2021 | fire | 1/3 | 2/3 | 2/3 | 2/3 | 1/3 |
+| Smokehouse Creek Fire, 2024 | fire | 1/3 | 2/3 | 2/3 | 2/3 | 1/3 |
+| Los Angeles wildfires, 2025 | fire | 0/3 | 2/3 | 2/3 | 2/3 | 1/3 |
+| Ridgecrest earthquakes, 2019 | quake | 1/3 | 2/3 | 2/3 | 1/3 | 2/3 |
+| Anchorage earthquake, 2018 | quake | 0/3 | 3/3 | 3/3 | 3/3 | 1/3 |
+| Cape Mendocino earthquake, 2024 | quake | 0/3 | **3/3** | 2/3 | 2/3 | 2/3 |
+| South Napa earthquake, 2014 | quake | 0/3 | 3/3 | 3/3 | 0/3 | 2/3 |
+| Hurricane Ian, 2022 | storm | 1/3 | 2/3 | 2/3 | 1/3 | 1/3 |
+| Hurricane Helene, 2024 | storm | 0/3 | 1/3 | 1/3 | 0/3 | 1/3 |
+| Rolling Fork tornado, 2023 | storm | 0/3 | **2/3** | 0/3 | 0/3 | 0/3 |
+| Winter Storm Uri, 2021 | storm | 0/3 | **2/3** | 1/3 | 1/3 | 1/3 |
+
+: Key facts found in each situation report, out of three. No retry and tight budget are multi-agent runs. Bold marks events where the two tool-using systems differ. {#tbl-events}
+
+The two clear multi-agent failures share one cause. In each, the small specialist model guessed coordinates instead of calling the county lookup first.
+
+- *Ridgecrest.* The seismic specialist searched for earthquakes around Bakersfield. That is about 170 km from the epicenter, so the magnitude 7.1 shock fell outside the 150 km radius and the system reported a magnitude 2.85 instead. This is the one short question it got wrong.
+- *Rolling Fork.* The exposure search missed Sharkey County entirely, and the report found none of its three key facts.
+
+The fix is to make the county lookup a required step in code rather than an instruction in the prompt. I did not make it here, so the benchmark is not tuned to its own questions.
+
+Across all reports, the hardest fact was the statewide warning count. The single agent stated it in 6 of 13 reports and the multi-agent system in 5, while both answered the same count correctly as a short question. The reports tended to describe the warnings for the county in question instead of the statewide total. The county population was the easiest fact (13 and 12 of 13), and the hazard fact sat between them (9 and 8 of 13).
+
+## Reliability under tool failures
+
+@fig-reliability and @tbl-rel show the reliability conditions on the 13 reports.
+
+| Condition | Key-fact recall | Tool attempts | Failed calls | Repairs | Guardrail cuts | Digest fallbacks |
+|:-----------------------------|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
+| Multi-agent, no faults | 0.64 | 4.46 | 0 | 2 | 0 | 0 |
+| 30% faults, retries | 0.64 | 5.92 | 0 | 2 | 0 | 0 |
+| 30% faults, no retry | 0.41 | 4.38 | 14 | 10 | 7 | 0 |
+| Tight budget (3,000 tokens) | 0.38 | 4.00 | 0 | 0 | 0 | 13 |
+| Single agent, no faults | 0.72 | 4.31 | 0 | 0 | 0 | 0 |
+| Single agent, 30% faults | 0.72 | 5.77 | 0 | 0 | 0 | 0 |
+
+: Reliability conditions on the 13 situation reports. Tool attempts are means per report, and the other counts are totals over 13 reports. Failed calls are calls that still failed after any retries. {#tbl-rel}
+
+![Key-fact recall in situation reports with and without tool faults and retries, with 95% bootstrap intervals.](figures/reliability.png){#fig-reliability width=90%}
+
+*Retries hide faults completely.* With 30% of attempts failing, retries recovered every failure for both systems. Each report took about 1.5 extra attempts, and the reports came out identical to the fault-free runs. That follows from the design. Model replies are cached and generated at temperature 0, and retries hide the failed attempts from the agents, so once every fault is recovered each agent sees the same evidence and writes the same report. The cost of the faults shows up in tool attempts and latency, not in the answers.
+
+*Without retries, the checker limits the damage but cannot replace missing evidence.* With retries off, 14 tool calls failed across the 13 reports. Key-fact recall fell from 0.64 to 0.41, a drop of 23 points (interval 8 to 41). The writer, now short of evidence, wrote more numbers it could not support. The checker sent 10 reports back for repair and the guardrail removed untraceable figures from 7. Every returned report was still fully traceable. The cost was coverage, not correctness, which is the right failure direction for a report someone will act on.
+
+*A tight budget degrades the output instead of breaking the run.* With a 3,000-token cap, the planner and specialists ran but the writer had no budget left, so all 13 reports fell back to the model-free evidence digest. The digest lists each tool result with its id. It still carried the county population in 12 of 13 reports, but only 2 statewide warning counts and 1 hazard fact. Recall was 0.38, and every digest was fully traceable by construction.
+
+# What the results mean in practice
+
+For a team building agents that report facts, three lessons follow.
+
+First, the traceability guarantee comes from a deterministic checker, not from the agent architecture. A single agent with the same checker would likely be just as auditable. The checker costs nothing to run, gives the same answer every time and turns an untraceable number into either a repair or a removal.
+
+Second, a multi-agent design pays off on cost and on control rather than accuracy. Narrow specialists carry less context, can run on a smaller model and can each be limited to their own tools, which also limits what a confused agent can do. The price is that a small model makes small-model mistakes, such as skipping a lookup step, and those mistakes are best fixed in code rather than in the prompt.
+
+Third, tool design is agent design. Putting counts ahead of truncated lists, returning errors that say how to fix the arguments, and caching every response for replay did as much for the results as any change to the agents.
+
+# Limitations
+
+*Small benchmark.* Thirteen events and 52 items give wide intervals, so small differences between the two agents are not resolved. The events cover fires, earthquakes and storms in eight states, not floods abroad or other hazards.
+
+*Gold answers share the tools' sources.* The benchmark tests retrieval and reporting, not whether the sources are right.
+
+*Fire sizes are final sizes.* WFIGS reports the latest acreage, so a report "as of" an early hour of a fire states its eventual size. Warning expiry times are as archived, so a warning cancelled early may show its original expiry.
+
+*Exposure is county-level.* `population_within` sums whole counties whose internal point falls inside the circle. It is not a count of people inside a fire perimeter or a shaking footprint.
+
+*The checker tests numbers, not meaning.* A traceable number can still sit in a misleading sentence. Names and qualitative claims are scored by key-fact recall, not by the checker.
+
+*Two models.* Results are for two open-weight models at temperature 0 on one provider, and will differ for other models.
+
+# How to reproduce
+
+The README lists the commands. In short, `pip install -e ".[dev]"` installs the package and `pytest` runs the 29 offline tests with fake data and scripted model replies. `sitrep ask` answers a single question and writes its audit log. With a free Groq key in `.env`, `sitrep bench` runs the full benchmark, resumably and with every reply cached, and `sitrep summarize` writes the tables in `docs/results` and the figures in `docs/figures`. Every run, with its full audit log, is committed in `data/results/`.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
