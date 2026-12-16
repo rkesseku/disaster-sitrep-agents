@@ -1,4 +1,4 @@
-from sitrep.verify import normalize, numbers_in, redact, verify
+from sitrep.verify import matches, normalize, numbers_in, redact, verify
 
 AUDIT = [
     {"call_id": "T1", "ok": True, "result": {"count": 3, "alerts": [{"area_sqkm": 8907}]}},
@@ -54,3 +54,9 @@ def test_redact_removes_only_flagged_sentences():
     report = "Good: 3 warnings [T1]. Bad: 99 fires [T2]."
     out = redact(report, verify(report, AUDIT))
     assert "3 warnings" in out and "99" not in out and "Removed" in out
+
+
+def test_rounding_allows_two_or_three_significant_figures_only():
+    assert matches("2,620", {2620.6}) and matches("2,600", {2620.6})
+    assert matches("164,000", {164183.0}) and matches("160,000", {164183.0})
+    assert not matches("200,000", {164183.0})

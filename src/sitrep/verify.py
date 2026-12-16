@@ -56,7 +56,7 @@ def matches(token: str, pool: set[float]) -> bool:
             return True
         if d == 0 and abs(x) >= 100 and v != 0:
             # rounded to two or three significant figures, for example 2,600 for 2620.6
-            mag = 10 ** (int(math.log10(abs(v))) - 1)
+            mag = 10 ** (int(math.log10(abs(v))) - 2)
             for scale in (mag, mag * 10):
                 if scale >= 10 and round(v / scale) * scale == x:
                     return True
