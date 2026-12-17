@@ -1,4 +1,4 @@
-#set document(title: "Disaster situation reports from agents you can audit", author: "Reagan Kesseku")
+#set document(title: "Agentic AI with LangGraph and MCP: Disaster Situation Reports You Can Audit", author: "Reagan Kesseku")
 #set text(font: "Libertinus Serif", size: 10pt, hyphenate: false, lang: "en")
 #set par(justify: true, leading: 0.6em, spacing: 0.95em, first-line-indent: (amount: 1.2em, all: false))
 #show raw: set text(font: "DejaVu Sans Mono", size: 8.6pt)
@@ -25,7 +25,7 @@
   margin: (x: 0.95in, top: 0.8in, bottom: 0.8in),
   header: context { if counter(page).get().first() > 1 [
     #set text(size: 8.5pt, fill: rgb("#555555"))
-    #smallcaps[R. Kesseku] #h(1fr) #emph[Disaster Situation Reports from Agents You Can Audit]
+    #smallcaps[R. Kesseku] #h(1fr) #emph[Disaster Situation Reports You Can Audit]
     #v(-0.55em) #line(length: 100%, stroke: 0.4pt + rgb("#999999"))
   ] },
   footer: context {
@@ -48,7 +48,7 @@
 
 #align(center)[
   #set par(justify: false, first-line-indent: 0pt)
-  #text(size: 16.5pt, weight: "bold")[Disaster Situation Reports from Agents You Can Audit]
+  #text(size: 16.5pt, weight: "bold", hyphenate: false)[Agentic AI with LangGraph and MCP: Disaster Situation Reports You Can Audit]
   #v(0.3em)
   #text(size: 11.5pt, style: "italic")[A multi-agent system on LangGraph and the Model Context Protocol, tested against a single agent on thirteen real disasters]
   #v(0.7em)
